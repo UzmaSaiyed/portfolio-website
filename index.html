@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uzma Saiyed · AI/ML Engineer</title>
-<meta name="description" content="Uzma Saiyed — AI/ML Engineer and M.Sc. Artificial Intelligence candidate building production-ready machine learning and generative AI solutions.">
+<title>Uzma Saiyed · Portfolio</title>
+<meta name="description" content="Uzma Saiyed — M.Sc. Artificial Intelligence student building machine learning and generative AI projects.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,26 +75,15 @@ h2{font-size:clamp(32px,4vw,44px);font-weight:600;letter-spacing:-.025em;line-he
 svg.f{fill:currentColor}
 svg.s{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 /* projects */
-.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;cursor:pointer;transition:border-color .25s,transform .25s}
-.card:hover{border-color:var(--line2);transform:translateY(-3px)}
-.card.big{grid-column:span 2;grid-row:span 2}
-.art{position:relative;flex:1;min-height:170px;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,var(--glow),transparent 62%),repeating-linear-gradient(0deg,transparent 0 31px,var(--line) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,var(--line) 31px 32px);border-bottom:1px solid var(--line)}
-.art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 30%,var(--card) 85%)}
-.art svg{position:relative;z-index:1;width:56px;height:56px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s}
-.card.big .art svg{width:92px;height:92px}
-.card:hover .art svg{transform:scale(1.08)}
-.metric{position:absolute;z-index:1;top:18px;left:20px;font:500 12px "IBM Plex Mono",monospace;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;background:var(--bg)}
-.body{padding:22px 24px 24px}
-.card.big .body{padding:30px 34px 32px}
-.card h3{margin:0 0 6px;font-size:19px;font-weight:600;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.card.big h3{font-size:25px}
-.card p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.55}
-.card.big p{font-size:16px}
-.arrow{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:background .2s,color .2s}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:18px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:28px 30px;cursor:pointer;transition:border-color .25s,transform .25s,background .25s}
+.card:hover{border-color:var(--line2);background:var(--bg2);transform:translateY(-3px)}
+.card h3{margin:0 0 10px;font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.3;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.card p{margin:0 0 22px;color:var(--mute);font-size:15px;line-height:1.6}
+.arrow{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:background .2s,color .2s}
 .card:hover .arrow{background:var(--ink);color:var(--inv)}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-.tags span{font:500 11px "IBM Plex Mono",monospace;color:var(--mute);border:1px solid var(--line2);border-radius:6px;padding:3px 8px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.tags span{font:500 11.5px "IBM Plex Mono",monospace;color:var(--mute);border:1px solid var(--line2);border-radius:6px;padding:3px 8px}
 .more{margin-top:28px;display:flex;justify-content:center}
 /* contact */
 .links{max-width:560px;border-top:1px solid var(--line)}
@@ -129,8 +118,8 @@ footer .soc{display:flex;gap:6px}
 footer .soc a{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--mute)}
 footer .soc a:hover{color:var(--ink);background:var(--bg2)}
 footer svg{width:18px;height:18px}
-@media(max-width:860px){.bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card.big{grid-column:span 2;grid-row:auto}.card.big .art{min-height:240px}.skillgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.card.big{grid-column:auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;margin-top:56px}.tab{padding:0 12px;font-size:13px}nav{top:12px}.card.big .body{padding:24px}.chip{font-size:14px}}
+@media(max-width:860px){.bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.skillgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;margin-top:56px}.tab{padding:0 12px;font-size:13px}nav{top:12px}.card{padding:24px}.chip{font-size:14px}}
 @media(max-width:380px){.tab{padding:0 9px}}
 </style>
 </head>
@@ -148,10 +137,10 @@ footer svg{width:18px;height:18px}
 <main>
   <!-- ABOUT -->
   <section class="view" id="v-about" aria-label="About">
-    <div class="pill"><i></i>Open to AI / ML Engineer roles</div>
+    <div class="pill"><i></i>Open to AI / ML roles</div>
     <p class="hello">Hi, I am</p>
     <h1>Uzma Saiyed.</h1>
-    <p class="lede">AI/ML Engineer and M.Sc. Artificial Intelligence candidate who builds <b>machine learning and generative AI solutions</b> that work in production, not just in notebooks. I cover the full lifecycle: data preparation, model training and evaluation, APIs, containerised deployment and monitoring. I bring hands-on experience in <b>LLMs, RAG and MLOps</b> from two industry internships, delivering chatbots, predictive models and business dashboards. I focus on <b>measurable outcomes</b> and clean, well-tested engineering, and I explain technical trade-offs clearly to both engineering and business teams.</p>
+    <p class="lede">M.Sc. Artificial Intelligence student at St. Xavier's College, Ahmedabad, focused on <b>machine learning and generative AI</b>. Through two AI internships and hands-on projects, I have built and deployed models, APIs and data dashboards that solve real business problems. I am looking for an <b>AI/ML role</b> where I can turn data into reliable, production-ready solutions.</p>
     <div class="ctas">
       <button class="btn solid" data-go="projects">View projects
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -192,7 +181,7 @@ footer svg{width:18px;height:18px}
   <!-- PROJECTS -->
   <section class="view" id="v-projects" aria-label="Projects">
     <h2>Projects</h2>
-    <p class="sub">Fine-tuned models, agent tooling and full-stack AI products, each with the numbers behind it. Select a card for the full case study.</p>
+    <p class="sub">Fine-tuned models, AI tooling and full-stack applications. Open any project for the full details and results.</p>
     <div class="bento" id="bento"></div>
     <div class="more"><a class="btn" href="https://github.com/UzmaSaiyed?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub ↗</a></div>
   </section>
@@ -236,14 +225,6 @@ const icon=k=>LOGO[k]?`<svg class="f" viewBox="0 0 24 24" aria-hidden="true"><pa
   :k==='powerbi'?`<svg class="f" viewBox="0 0 24 24" aria-hidden="true">${CUSTOM.powerbi}</svg>`
   :`<svg class="s" viewBox="0 0 24 24" aria-hidden="true">${CUSTOM[k]||''}</svg>`;
 
-const ART={
-  brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4H9Z"/><path d="M14 4h1a3 3 0 0 1 3 3"/><path d="M14 4v16"/><path d="M14 9h4.5a1.5 1.5 0 1 0 0-1"/><path d="M14 14h3a1.5 1.5 0 1 1 0 3"/><circle cx="20" cy="12" r="1.4"/><path d="M14 12h4.6"/>',
-  plug:'<path d="M9 2v5M15 2v5"/><rect x="6" y="7" width="12" height="6" rx="2"/><path d="M12 13v3a4 4 0 0 1-4 4H6"/><circle cx="18" cy="19" r="2.4"/><path d="M12 16h3.6"/>',
-  users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.2 3.2 0 0 1 0 6.4M21 20c0-2.8-1.8-5-4.5-5.7"/>',
-  dice:'<path d="M4 18 10 6l3 7 3-4 4 9"/><circle cx="10" cy="6" r="1.4"/><circle cx="16" cy="9" r="1.4"/><path d="M3 21h18"/>',
-  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
-  doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'
-};
 
 const SKILLS=[
  ['PROGRAMMING LANGUAGES',[['Python','python'],['SQL','sql'],['JavaScript','javascript']]],
@@ -261,29 +242,93 @@ const SKILLS=[
 
 const GH='https://github.com/UzmaSaiyed/';
 const P=[
- {id:'lora',big:1,icon:'brain',metric:'51% → 99% exact match',title:'LoRA Fine-Tuning for Support Intent Classification',short:'Qwen2.5-1.5B fine-tuned with LoRA to read a support message and return its category and intent as validated JSON.',tags:['Qwen2.5','LoRA','MLflow','FastAPI','Docker'],repo:'llm-ticket-extraction',date:'November 2026',
-  kpis:[['99.2%','Exact match, 486 test msgs'],['94.4%','Different-style stress set'],['27','Intents, 11 categories'],['6','LoRA runs tracked']],
-  pts:['Fine-tuned a rank-4 LoRA adapter on 2,997 cleaned Bitext examples on a Colab T4; output is strict JSON such as {"category":"REFUND","intent":"get_refund"}.','Exact match rose from 51% (best engineered prompt on the base model) to 99%, and from 52% to 94% on 54 messages written in a different style.','Benchmarked against TF-IDF + logistic regression (97% on test, 70% on new wording), showing the gain is mostly on unfamiliar phrasing.','Compared 6 LoRA experiments in MLflow and chose the final model on validation scores only.','Served as a FastAPI service in Docker; outputs outside the schema return "unknown". Adapter hosted on Hugging Face.'],
-  note:'Limits noted in the repo: the dataset is synthetic, and CPU latency is about 4.75 s median, so production would need a GPU or a smaller model.'},
- {id:'mcp',icon:'plug',metric:'9 tests passing',title:'Study Planner MCP Server',short:'An MCP server that lets Claude read and update my study tasks, with write safeguards.',tags:['Python','MCP','SQLite','pytest'],repo:'study-planner-mcp',date:'November 2026',
-  kpis:[['5','MCP tools'],['1 + 1','Resource + prompt'],['9','pytest tests']],
-  pts:['Built a Python MCP server over SQLite exposing 5 tools, 1 resource and 1 prompt for looking up and updating study tasks.','Write safeguards: read-only by default, previews of every change, and single-use confirmation codes before anything is written.','9 pytest tests run against the real server, covering SQL-injection attempts and confirmation-code reuse.','Verified end to end with MCP Inspector and Claude Desktop.']},
- {id:'recruit',icon:'users',metric:'Deployed',title:'AI Recruitment & Document Assistant',short:'Parses resumes and job descriptions, ranks candidates with explainable LLM scoring, and answers questions over them with RAG.',tags:['FastAPI','pgvector','Gemini','Streamlit'],repo:'ai-recruitment-assistant',date:'July 2026',
-  kpis:[['RAG','Chat over candidates'],['2','Deploy targets']],
-  pts:['Full-stack platform on FastAPI, Supabase/pgvector, the Gemini API and Streamlit.','Parses resumes and job descriptions, generates embeddings and ranks candidates with explainable LLM scoring.','RAG-based chat assistant for natural-language queries, plus automated shortlist reports.','Deployed on Render (API) and Streamlit Cloud (UI).']},
- {id:'rl',icon:'dice',metric:'0.692 vs 0.662 random',title:'RL Prompt-Template Selection for LLMs',short:'A Q-learning agent that learns which of five prompt templates suits each kind of query.',tags:['Q-learning','Qwen2.5','Transformers','NumPy'],repo:'Reinforcement-Learning-Based-Prompt-Template-Selection-for-Large-Language-Models',date:'October 2026',
-  kpis:[['0.692','Learned policy'],['0.662','Random baseline'],['0.917','On factual queries']],
-  pts:['Tabular Q-learning agent picks among five templates (step-by-step, concise, example-based, beginner-friendly, detailed) by query category.','Responses come from Qwen2.5-1.5B-Instruct; an LLM-as-judge scores relevance, clarity and completeness.','On 20 held-out queries the learned policy averaged 0.692, against 0.662 for random and 0.638 for always step-by-step.'],
-  note:'Single run without significance testing, so the gain is treated as preliminary.'},
- {id:'site',icon:'calendar',metric:'409 on double-book',title:'SiteVisit — Property Visit Booking',short:'Home buyers book one-hour site visits; sales staff review bookings on a protected admin page.',tags:['Next.js 15','TypeScript','PostgreSQL','Vitest'],repo:'site-visit-booking',date:'November 2026',
-  kpis:[['10–5','IST daily slots'],['7 days','Booking window']],
-  pts:['Next.js 15 App Router app in TypeScript with PostgreSQL (Neon in production, PGlite locally and in tests).','A unique constraint on property + slot prevents double-booking; the API returns 409 Conflict when a slot is taken.','Password-protected admin view for sales staff; tested with Vitest.']},
- {id:'parser',icon:'doc',metric:'NLP',title:'Resume Parser for HR',short:'An NLP-based resume parser that pulls structured candidate details out of resumes for HR managers.',tags:['NLP','JavaScript'],repo:'resume-parser-nlp',date:'2026',
-  kpis:[],pts:['Extracts structured fields from unstructured resume text to speed up HR screening.','Early groundwork for the later AI Recruitment Assistant.']}
+ {id:'lora',title:'LoRA Fine-Tuning for Support Intent Classification',date:'November 2026',repo:'llm-ticket-extraction',
+  short:'Fine-tuned Qwen2.5-1.5B with LoRA to classify customer-support messages into 27 intents as validated JSON, lifting exact match from 51% to 99%.',
+  tags:['Python','Qwen2.5-1.5B','LoRA','Hugging Face','MLflow','Scikit-learn','FastAPI','Docker','pytest','Google Colab'],
+  kpis:[['99.2%','Exact match on 486 test messages'],['94.4%','On new writing style (baseline 70.4%)'],['27','Intents across 11 categories'],['6','Experiments tracked in MLflow']],
+  pts:[
+   'Fine-tuned Qwen2.5-1.5B with a rank-4 LoRA adapter to read a customer-support message and return its category and intent as JSON, ready for a ticketing system to route.',
+   'Cleaned the Bitext dataset from 26,872 to 23,984 messages by removing duplicates and conflicting labels, then made a stratified split: 2,997 training, 486 validation and 486 test messages.',
+   'Wrote a TF-IDF leakage check to catch near-duplicate messages between training and validation data, so the scores reflect real generalisation.',
+   'Raised test exact match from 51% (best engineered prompt on the original model) to 99.2%, with 99.8% of outputs being valid intents.',
+   'On 54 messages written in a different style, the fine-tuned model scored 94.4% against 70.4% for a TF-IDF + logistic regression baseline, showing it handles unfamiliar wording far better.',
+   'Ran 6 experiments varying training size, LoRA rank and epochs, logged them in MLflow and chose the final model on validation scores only. Rank 4 matched rank 16 with a smaller adapter.',
+   'Served the model as a FastAPI service with /health and /extract endpoints inside Docker. Any output outside the schema returns "unknown" rather than a wrong label.',
+   'Published the adapter on Hugging Face and documented the limits honestly: synthetic training data and a 4.75 s median response time on CPU, so production would need a GPU.'
+  ]},
+ {id:'mcp',title:'Study Planner MCP Server',date:'November 2026',repo:'study-planner-mcp',
+  short:'An MCP server that lets Claude search and update study tasks in SQLite, with read-only defaults, confirmation codes and injection-tested safeguards.',
+  tags:['Python','MCP Python SDK','SQLite','pytest','MCP Inspector','Claude Desktop'],
+  kpis:[['5','MCP tools'],['2 min','Single-use confirmation codes'],['30/min','Tool-call rate limit']],
+  pts:[
+   'Built an MCP server that connects Claude to a SQLite study planner, so a student can ask in plain English what is due and update tasks from the chat.',
+   'Exposed 5 tools (search, get task, list due soon, add task, mark done), an exam-timetable resource and a prompt that builds a day-by-day weekly revision plan.',
+   'Made the server read-only by default, so no data can change unless writes are switched on explicitly.',
+   'Added two-step writes: the first call only previews the change and returns a code that works once, expires after 2 minutes and only matches the exact same request.',
+   'Blocked SQL injection with parameterised queries and input checks on dates, statuses and lengths, and treated task notes as data so text inside them cannot instruct the model.',
+   'Capped usage at 30 tool calls per minute and kept logs free of task titles and notes to protect user data.',
+   'Wrote 9 pytest integration tests that start the real server over stdio and cover every tool, bad input, SQL-injection attempts, read-only mode, the confirmation flow and rate limiting.',
+   'Verified the full flow in MCP Inspector and Claude Desktop, and documented setup and known limits in the README.'
+  ]},
+ {id:'recruit',title:'AI Recruitment & Document Assistant',date:'July 2026',repo:'ai-recruitment-assistant',
+  short:'Ranks candidates against a job description with explainable Gemini scoring, answers questions over resumes with RAG and writes the shortlist report.',
+  tags:['Python','FastAPI','Supabase','PostgreSQL','pgvector','Gemini API','RAG','Streamlit','Render'],
+  kpis:[['Live','API + dashboard deployed'],['RAG','Answers cite source resume'],['1 click','Shortlist report']],
+  pts:[
+   'Built a recruitment tool that takes one job description and a batch of PDF resumes and returns a ranked, explained shortlist.',
+   'Extracted and chunked resume text, generated embeddings with the Gemini API and stored them in Supabase with pgvector for similarity search.',
+   'Scored every candidate against the job description with Gemini, returning structured JSON with a score, matched skills, skill gaps and reasoning, so recruiters can see why someone ranked where they did.',
+   'Added a RAG chat assistant that answers questions about the candidate pool from resume content and names the resume each answer came from.',
+   'Generated a written shortlist report for top candidates in one click, removing the manual write-up step.',
+   'Wrote the database schema and a vector-match function in SQL, and exposed the backend as a documented FastAPI service.',
+   'Built a Streamlit dashboard that covers the whole workflow, from upload to scoring, chat and report.',
+   'Deployed the API on Render and the dashboard on Streamlit Community Cloud, both publicly accessible.'
+  ]},
+ {id:'site',title:'SiteVisit: Property Visit Booking',date:'November 2026',repo:'site-visit-booking',
+  short:'A full-stack booking app for property site visits that makes double-booking impossible, with a password-protected admin view for the sales team.',
+  tags:['TypeScript','Next.js 15','React','PostgreSQL','Neon','PGlite','Vitest','Vercel'],
+  kpis:[['0','Double bookings after fix'],['10','Concurrent requests tested'],['8','Vitest tests']],
+  pts:[
+   'Built a booking app where a home buyer picks a property and a one-hour slot and gets a booking reference straight away.',
+   'Showed slots for the next 7 days, 10 AM to 5 PM IST, with past and already-taken slots disabled.',
+   'Caught a concurrency bug with a test: 10 simultaneous requests for one slot all succeeded, which would have double-booked the property.',
+   'Fixed it with a UNIQUE (property_id, slot) constraint in PostgreSQL and a 409 "slot was just booked" response, so one slot can never be booked twice.',
+   'If a slot is taken while a buyer is filling in the form, the page explains what happened and refreshes the available slots.',
+   'Validated every request on the server: Indian mobile numbers, on-the-hour times within visiting hours, no past slots, and 404 for unknown properties.',
+   'Protected the admin bookings page with a password and an HMAC-signed, httpOnly session cookie.',
+   'Ran the tests on PGlite (Postgres in WebAssembly) so they use the same SQL and constraints as production without Docker, and deployed on Vercel with a Neon database.'
+  ]},
+ {id:'rl',title:'RL-Based Prompt-Template Selection for LLMs',date:'October 2026',repo:'Reinforcement-Learning-Based-Prompt-Template-Selection-for-Large-Language-Models',
+  short:'A reinforcement learning agent that learns which of five prompt templates gives the best LLM answer for each type of question.',
+  tags:['Python','Reinforcement Learning','Q-learning','NumPy','Qwen2.5-1.5B-Instruct','Hugging Face','LLM-as-Judge'],
+  kpis:[['0.692','Learned policy reward'],['0.662','Random baseline'],['0.917','On factual questions']],
+  pts:[
+   'Co-built with a classmate a reinforcement learning agent that chooses the prompt template (step-by-step, concise, example-based, beginner-friendly or detailed) for each question type.',
+   'Sorted questions into 5 categories (factual, how-to, conceptual, comparison, troubleshooting) with a keyword classifier that labelled all 80 questions correctly.',
+   'Trained a 5×5 Q-table with epsilon-greedy exploration (0.4 decaying to 0.05) and a learning rate of 0.15 over 8 epochs on 60 training questions.',
+   'Used Qwen2.5-1.5B-Instruct to generate answers and to judge them on relevance, clarity and completeness, turning the 1 to 5 scores into a 0 to 1 reward.',
+   'Checked the judge against a human rater on 20 answers; adding explicit score definitions raised agreement within 1 point from 80% to 90%.',
+   'Confirmed the agent learns correctly in a synthetic test, where it found the hidden best template in all 5 categories and average reward rose from 0.531 to 0.757.',
+   'On 20 test questions, the learned policy scored 0.692 against 0.662 for random choice and 0.638 for always using step-by-step, with the clearest gain on factual questions (0.917).',
+   'Reported the limits openly: a single run, a small test set and the same model acting as both generator and judge, so the gains are preliminary.'
+  ]},
+ {id:'parser',title:'NLP Resume Parser for HR',date:'February 2026',repo:'resume-parser-nlp',
+  short:'A web app that extracts skills and experience from resumes, corrects misspelled skills and scores each resume against a job description.',
+  tags:['Python','Flask','NLTK','Levenshtein','React','Supabase','Vercel'],
+  kpis:[['Live','Deployed on Vercel'],['%','Match score per resume']],
+  pts:[
+   'Built a web app that helps HR teams screen resumes faster by pulling out skills and experience and matching them against a job description or keywords.',
+   'Cleaned resume text with NLTK: tokenisation, stop-word removal, stemming and lemmatisation.',
+   'Corrected misspelled skills with Levenshtein distance, so small typos in a resume no longer cause a qualified candidate to be missed.',
+   'Calculated a match percentage for each resume so recruiters can rank candidates at a glance.',
+   'Added Supabase email login so only signed-in users can access candidate data.',
+   'Stored parsed results in Supabase so screening results can be reviewed later.',
+   'Built a React frontend on top of a Flask API and deployed the frontend on Vercel.'
+  ]}
 ];
 const EXP=[
  {now:1,when:'June 2026 — July 2026',role:'Data Science & AI Intern',org:'IPSR Solutions Ltd · Kottayam, Kerala (Remote)',pts:['Built a RAG chatbot for document Q&A: n8n ingestion, Hugging Face NLP models and Pinecone embeddings, inside a Django app with full CRUD and authentication.','Trained and evaluated supervised classifiers on 3 applied projects, reaching up to 93.3% accuracy with Scikit-learn after cleaning real datasets.','Delivered Power BI dashboards answering 10 retail-sales business questions, with MySQL for filtering, joins and aggregation.']},
- {when:'May 2026 — June 2026',role:'Artificial Intelligence Intern',org:'CodeAlpha · Virtual',pts:['Built two Flask REST APIs: a 30-language translator with automatic language detection, and a TF-IDF FAQ chatbot that rejects questions below a 15% similarity threshold.','Implemented real-time object detection and tracking with YOLOv8 and OpenCV, including a from-scratch IoU multi-object tracker with persistent IDs and a live FPS overlay.']}
+ {when:'May 2026 — June 2026',role:'Artificial Intelligence Intern',org:'CodeAlpha · Virtual',pts:['Built a Flask web translator for 30+ languages with automatic language detection and text-to-speech, so users can translate without choosing the source language.','Built an FAQ chatbot with NLTK and TF-IDF cosine similarity that shows a confidence score and declines questions below 15% similarity instead of giving a wrong answer.','Built real-time object detection and tracking with YOLOv8 and OpenCV, writing an IoU-based tracker from scratch that keeps the same ID on each object across frames, with a live FPS display.']}
 ];
 const CERTS=[['Data Science & AI Internship','IPSR Solutions'],['Data Science & AI Course','IPSR Solutions'],['AI Internship Completion','CodeAlpha'],['GenAI Job Simulation','BCGx · Forage'],['Data Science Job Simulation','BCGx · Forage']];
 const CONTACT=[
@@ -306,16 +351,17 @@ $('links').innerHTML=CONTACT.map(([k,l,v,u])=>{
 }).join('');
 $('soc').innerHTML=CONTACT.filter(c=>c[3]).map(([k,l,v,u])=>`<a href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''} aria-label="${l.toLowerCase()}">${icon(k)}</a>`).join('');
 $('bento').innerHTML=P.map(p=>`
- <article class="card${p.big?' big':''}" tabindex="0" role="button" data-p="${p.id}" aria-label="Open case study: ${esc(p.title)}">
-  <div class="art"><span class="metric">${esc(p.metric)}</span><svg viewBox="0 0 24 24" aria-hidden="true">${ART[p.icon]}</svg></div>
-  <div class="body"><h3>${esc(p.title)}<span class="arrow">${arrow}</span></h3><p>${esc(p.short)}</p>
-  ${p.big?`<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</div>
+ <article class="card" tabindex="0" role="button" data-p="${p.id}" aria-label="Open case study: ${esc(p.title)}">
+  <h3>${esc(p.title)}<span class="arrow">${arrow}</span></h3>
+  <p>${esc(p.short)}</p>
+  <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
  </article>`).join('');
 
 /* routing */
 const views=['about','skills','projects','contact'];
 const show=v=>{
   if(!views.includes(v))v='about';
+  const md=document.getElementById('modal');if(md.classList.contains('open')){md.classList.remove('open');document.body.style.overflow='';}
   views.forEach(n=>$('v-'+n).classList.toggle('on',n===v));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.go===v));
   window.scrollTo({top:0});
@@ -338,9 +384,9 @@ const open=id=>{
    <button class="x" id="close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
    <p class="lead">${esc(p.short)}</p>
    ${p.kpis.length?`<div class="kpis">${p.kpis.map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`:''}
-   <h5>WHAT I BUILT</h5><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <h5>WHAT I BUILT AND THE IMPACT</h5><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    ${p.note?`<p class="note">${esc(p.note)}</p>`:''}
-   <h5>STACK</h5><div class="tags" style="margin-top:4px">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+   <h5>TECH STACK</h5><div class="tags" style="margin-top:4px">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
    <div class="ctas" style="margin-top:30px"><a class="btn solid" href="${GH+encodeURIComponent(p.repo)}" target="_blank" rel="noopener">View on GitHub ${arrow}</a></div>`;
   modal.classList.add('open');document.body.style.overflow='hidden';
   $('close').addEventListener('click',close);
