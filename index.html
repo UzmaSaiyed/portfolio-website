@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uzma Saiyed · AI Engineer</title>
+<meta name="description" content="Uzma Saiyed — M.Sc. AI student building LLM fine-tuning, RAG and MCP systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, engineer's portfolio — confident without hype
+   IDEA: a terminal-lit night sky; work shown like case-study files
+   PICTURE: monochrome starfield + bento of project cards with line icons
+   COLOUR and TYPE: pure black / white, greys only; IBM Plex Sans + Plex Mono
+   LAYOUT: pill nav, three views (Index, Work, Stack) + Contact, routed on #hash */
+:root{color-scheme:dark;--bg:#000;--bg2:#0a0a0a;--card:#0c0c0c;--line:#1f1f1f;--line2:#2c2c2c;--ink:#fafafa;--mute:#a1a1a1;--dim:#6b6b6b;--inv:#000;--glow:rgba(255,255,255,.09);--dot:255,255,255}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--bg2:#f6f6f6;--card:#fafafa;--line:#e6e6e6;--line2:#d4d4d4;--ink:#0a0a0a;--mute:#525252;--dim:#8a8a8a;--inv:#fff;--glow:rgba(0,0,0,.06);--dot:0,0,0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1200px 700px at 15% -10%,var(--glow),transparent 60%)}
+nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid var(--line2);border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-width:calc(100vw - 24px)}
+.brand{display:flex;align-items:center;gap:8px;padding:0 14px 0 12px;font-weight:600;font-size:14px;letter-spacing:.02em;cursor:pointer;white-space:nowrap;border:0;background:none;color:var(--ink);height:36px}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 10px var(--ink)}
+.sep{width:1px;height:18px;background:var(--line2);margin:0 4px}
+.tab{position:relative;border:0;background:none;color:var(--mute);font:500 13px "IBM Plex Sans",sans-serif;padding:0 14px;height:36px;border-radius:999px;cursor:pointer;transition:color .2s,background .2s}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);background:var(--bg2)}
+.tab.on::after{content:"";position:absolute;left:50%;bottom:3px;width:3px;height:3px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{color:var(--ink)}
+button:focus-visible,a:focus-visible,.card:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:clamp(120px,16vh,170px) max(5vw,20px) 80px;min-height:calc(100vh - 90px)}
+.view{display:none;animation:rise .6s cubic-bezier(.2,.7,.2,1)}
+.view.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;font:500 12px "IBM Plex Mono",monospace;color:var(--mute);background:var(--bg2)}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--ink);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-weight:600;font-size:clamp(46px,8.4vw,104px);line-height:1;letter-spacing:-.035em;margin:30px 0 28px;text-wrap:balance}
+h1 span{display:block;background:linear-gradient(90deg,var(--ink) 0%,var(--dim) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.lede{font-size:clamp(17px,2vw,21px);font-weight:300;color:var(--mute);max-width:620px;margin:0 0 36px;line-height:1.55}
+.lede b{font-weight:500;color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 24px;border-radius:999px;font:500 15px "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--ink);transition:transform .2s,background .2s,border-color .2s}
+.btn.solid{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.btn:hover{transform:translateY(-1px);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:80px;padding-top:36px;border-top:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.stat b sup{font-size:.55em;color:var(--dim);font-weight:500;margin-left:2px;vertical-align:.5em}
+.stat span{display:block;margin-top:8px;font:500 12px "IBM Plex Mono",monospace;color:var(--dim)}
+h2{font-size:clamp(32px,4vw,44px);font-weight:600;letter-spacing:-.025em;line-height:1.1;margin:0 0 12px}
+.sub{color:var(--mute);margin:0 0 48px;max-width:560px;font-weight:300;font-size:17px}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;cursor:pointer;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.card.big{grid-column:span 2;grid-row:span 2}
+.art{position:relative;flex:1;min-height:170px;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,var(--glow),transparent 62%),repeating-linear-gradient(0deg,transparent 0 31px,var(--line) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,var(--line) 31px 32px);border-bottom:1px solid var(--line)}
+.art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 30%,var(--card) 85%)}
+.art svg{position:relative;z-index:1;width:56px;height:56px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s}
+.card.big .art svg{width:92px;height:92px}
+.card:hover .art svg{transform:scale(1.08)}
+.metric{position:absolute;z-index:1;top:18px;left:20px;font:500 12px "IBM Plex Mono",monospace;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;background:var(--bg)}
+.body{padding:22px 24px 24px}
+.card.big .body{padding:30px 34px 32px}
+.card h3{margin:0 0 6px;font-size:19px;font-weight:600;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card.big h3{font-size:25px}
+.card p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.55}
+.card.big p{font-size:16px}
+.arrow{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:background .2s,color .2s}
+.card:hover .arrow{background:var(--ink);color:var(--inv)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tags span{font:500 11px "IBM Plex Mono",monospace;color:var(--mute);border:1px solid var(--line2);border-radius:6px;padding:3px 8px}
+.more{margin-top:28px;display:flex;justify-content:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
+.label{font:500 12px "IBM Plex Mono",monospace;color:var(--dim);padding-bottom:12px;border-bottom:1px solid var(--line);margin:0 0 6px;letter-spacing:.04em}
+.skill{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.skill b{font-weight:500;font-size:15px}
+.skill span{font:12px "IBM Plex Mono",monospace;color:var(--dim);text-align:right}
+.log{margin-top:72px}
+.entry{position:relative;padding:0 0 40px 40px}
+.entry::before{content:"";position:absolute;left:6px;top:18px;bottom:0;border-left:1px dashed var(--line2)}
+.entry:last-child::before{display:none}
+.entry::after{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;border:1px solid var(--ink);background:var(--bg)}
+.entry.now::after{background:var(--ink);box-shadow:0 0 0 4px var(--glow)}
+.when{font:13px "IBM Plex Mono",monospace;color:var(--dim)}
+.entry h4{margin:4px 0 2px;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.org{font:500 13px "IBM Plex Mono",monospace;color:var(--mute);margin-bottom:12px}
+.entry ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px;max-width:720px}
+.entry li{margin:6px 0}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.cert{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);font-size:14px}
+.cert small{display:block;font:12px "IBM Plex Mono",monospace;color:var(--dim);margin-top:2px}
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.big-mail{font-size:clamp(22px,3.4vw,36px);font-weight:500;letter-spacing:-.02em;word-break:break-all;text-decoration:none;border-bottom:1px solid var(--line2)}
+.big-mail:hover{border-color:var(--ink)}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px;transition:padding .2s}
+.links a:hover{padding-left:12px}
+.links small{font:13px "IBM Plex Mono",monospace;color:var(--dim)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;z-index:40;background:var(--ink);color:var(--inv);padding:10px 18px;border-radius:999px;font:500 13px "IBM Plex Sans",sans-serif;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:30;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);overflow-y:auto}
+.modal.open{display:flex}
+.sheet{width:min(780px,100%);background:var(--bg);border:1px solid var(--line2);border-radius:22px;padding:clamp(24px,4vw,44px);animation:rise .35s ease}
+.sheet header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.sheet h3{font-size:clamp(26px,3.4vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:8px 0 10px}
+.sheet .lead{color:var(--mute);font-size:17px;margin:0 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.kpi b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.kpi span{font:12px "IBM Plex Mono",monospace;color:var(--dim)}
+.sheet h5{font:500 12px "IBM Plex Mono",monospace;color:var(--dim);margin:24px 0 8px;letter-spacing:.04em}
+.sheet ul{margin:0;padding-left:18px;color:var(--mute)}
+.sheet li{margin:7px 0}
+.sheet .note{font-size:14px;color:var(--dim);border-left:2px solid var(--line2);padding-left:14px;margin-top:20px}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:1220px;margin:0 auto;font:13px "IBM Plex Mono",monospace;color:var(--dim)}
+footer .soc{display:flex;gap:6px}
+footer .soc a{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--mute)}
+footer .soc a:hover{color:var(--ink);background:var(--bg2)}
+@media(max-width:860px){.bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card.big{grid-column:span 2;grid-row:auto}.card.big .art{min-height:240px}.grid2,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.card.big{grid-column:auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;margin-top:56px}.brand span{display:none}.brand{padding:0 8px}.tab{padding:0 10px}.sep{margin:0 2px}nav{top:12px}.card.big .body{padding:24px}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+
+<nav aria-label="Main">
+  <button class="brand" data-go="index" aria-label="Home"><i></i><span>UZMA.AI</span></button>
+  <span class="sep"></span>
+  <button class="tab" data-go="index">Index</button>
+  <button class="tab" data-go="work">Work</button>
+  <button class="tab" data-go="stack">Stack</button>
+  <button class="tab" data-go="contact">Contact</button>
+  <span class="sep"></span>
+  <button class="icon-btn" id="theme" aria-label="Toggle light or dark theme">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</nav>
+
+<main>
+  <!-- INDEX -->
+  <section class="view" id="v-index" aria-label="Introduction">
+    <div class="pill"><i></i>Open to AI / ML roles · 2027</div>
+    <h1>Engineering<span>Intelligence.</span></h1>
+    <p class="lede">I'm Uzma Saiyed, an M.Sc. Artificial Intelligence student in Ahmedabad who turns models into working systems. I focus on <b>LLM fine-tuning</b>, <b>retrieval-augmented generation</b> and <b>MCP tooling</b>, and I measure every result against a baseline.</p>
+    <div class="ctas">
+      <button class="btn solid" data-go="work">View case studies
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a class="btn" href="https://github.com/UzmaSaiyed" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/uzma-saiyed-903434262" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>99.2<sup>%</sup></b><span>LoRA exact match</span></div>
+      <div class="stat"><b>2</b><span>AI internships</span></div>
+      <div class="stat"><b>6<sup>+</sup></b><span>Projects shipped</span></div>
+      <div class="stat"><b>8.82</b><span>B.Sc. IT CGPA</span></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="view" id="v-work" aria-label="Selected work">
+    <h2>Selected Works</h2>
+    <p class="sub">Fine-tuned models, agent tooling and full-stack AI products, each with the numbers behind it.</p>
+    <div class="bento" id="bento"></div>
+    <div class="more"><a class="btn" href="https://github.com/UzmaSaiyed?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub ↗</a></div>
+  </section>
+
+  <!-- STACK -->
+  <section class="view" id="v-stack" aria-label="Technical stack and experience">
+    <h2>Technical Stack</h2>
+    <p class="sub">Tools of the trade, and where I've put them to work.</p>
+    <div class="grid2" id="skills"></div>
+
+    <div class="log">
+      <p class="label">EXPERIENCE LOG</p>
+      <div style="height:22px"></div>
+      <div id="log"></div>
+    </div>
+
+    <div class="log" style="margin-top:32px">
+      <p class="label">EDUCATION</p>
+      <div style="height:22px"></div>
+      <div class="entry now"><div class="when">2025 — May 2027</div><h4>M.Sc. Artificial Intelligence</h4><div class="org">St. Xavier's College, Ahmedabad · CGPA 8.15 / 10</div></div>
+      <div class="entry"><div class="when">— June 2025</div><h4>B.Sc. Information Technology</h4><div class="org">LJ University, Ahmedabad · CGPA 8.82 / 10</div></div>
+    </div>
+
+    <div class="log" style="margin-top:16px">
+      <p class="label">CERTIFICATIONS</p>
+      <div class="certs" id="certs"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="view" id="v-contact" aria-label="Contact">
+    <h2>Let's build something.</h2>
+    <p class="sub">Open to AI/ML engineering internships and graduate roles. The quickest way to reach me is email.</p>
+    <div class="contact">
+      <div>
+        <a class="big-mail" href="mailto:uzmasaiyed2005@gmail.com">uzmasaiyed2005@gmail.com</a>
+        <div class="ctas" style="margin-top:28px">
+          <button class="btn solid" id="copy">Copy email</button>
+          <a class="btn" href="mailto:uzmasaiyed2005@gmail.com">Write an email</a>
+        </div>
+        <p class="mono" style="color:var(--dim);font-size:13px;margin-top:28px">Ahmedabad, India · IST (UTC+5:30)</p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/UzmaSaiyed" target="_blank" rel="noopener">GitHub <small>@UzmaSaiyed ↗</small></a>
+        <a href="https://www.linkedin.com/in/uzma-saiyed-903434262" target="_blank" rel="noopener">LinkedIn <small>in/uzma-saiyed ↗</small></a>
+        <a href="tel:+919104078592">Phone <small>+91 91040 78592</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Uzma Saiyed. Built with models &amp; markup.</span>
+  <div class="soc">
+    <a href="https://github.com/UzmaSaiyed" target="_blank" rel="noopener" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+    <a href="https://www.linkedin.com/in/uzma-saiyed-903434262" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4V9.75Z"/></svg></a>
+    <a href="mailto:uzmasaiyed2005@gmail.com" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast">Email copied</div>
+
+<script>
+{
+const GH='https://github.com/UzmaSaiyed/';
+const ICONS={
+  brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4H9Z"/><path d="M14 4h1a3 3 0 0 1 3 3"/><path d="M14 4v16"/><path d="M14 9h4.5a1.5 1.5 0 1 0 0-1"/><path d="M14 14h3a1.5 1.5 0 1 1 0 3"/><circle cx="20" cy="12" r="1.4"/><path d="M14 12h4.6"/>',
+  plug:'<path d="M9 2v5M15 2v5"/><rect x="6" y="7" width="12" height="6" rx="2"/><path d="M12 13v3a4 4 0 0 1-4 4H6"/><circle cx="18" cy="19" r="2.4"/><path d="M12 16h3.6"/>',
+  users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.2 3.2 0 0 1 0 6.4M21 20c0-2.8-1.8-5-4.5-5.7"/>',
+  dice:'<path d="M4 18 10 6l3 7 3-4 4 9"/><circle cx="10" cy="6" r="1.4"/><circle cx="16" cy="9" r="1.4"/><path d="M3 21h18"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+  doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'
+};
+const P=[
+ {id:'lora',big:1,icon:'brain',metric:'51% → 99% exact match',title:'LoRA Fine-Tuning for Support Intent Classification',short:'Qwen2.5-1.5B fine-tuned with LoRA to read a support message and return its category and intent as validated JSON.',tags:['Qwen2.5','LoRA','MLflow','FastAPI','Docker'],repo:'llm-ticket-extraction',date:'November 2026',
+  kpis:[['99.2%','Exact match, 486 test msgs'],['94.4%','Different-style stress set'],['27','Intents, 11 categories'],['6','LoRA runs tracked']],
+  pts:['Fine-tuned a rank-4 LoRA adapter on 2,997 cleaned Bitext examples on a Colab T4; output is strict JSON such as {"category":"REFUND","intent":"get_refund"}.','Exact match rose from 51% (best engineered prompt on the base model) to 99%, and from 52% to 94% on 54 messages written in a different style.','Benchmarked against TF-IDF + logistic regression (97% on test, 70% on new wording), showing the gain is mostly on unfamiliar phrasing.','Compared 6 LoRA experiments in MLflow and chose the final model on validation scores only.','Served as a FastAPI service in Docker; outputs outside the schema return "unknown". Adapter hosted on Hugging Face.'],
+  note:'Limits noted in the repo: the dataset is synthetic, and CPU latency is about 4.75 s median, so production would need a GPU or a smaller model.'},
+ {id:'mcp',icon:'plug',metric:'9 tests passing',title:'Study Planner MCP Server',short:'An MCP server that lets Claude read and update my study tasks, with write safeguards.',tags:['Python','MCP','SQLite','pytest'],repo:'study-planner-mcp',date:'November 2026',
+  kpis:[['5','MCP tools'],['1 + 1','Resource + prompt'],['9','pytest tests']],
+  pts:['Built a Python MCP server over SQLite exposing 5 tools, 1 resource and 1 prompt for looking up and updating study tasks.','Write safeguards: read-only by default, previews of every change, and single-use confirmation codes before anything is written.','9 pytest tests run against the real server, covering SQL-injection attempts and confirmation-code reuse.','Verified end to end with MCP Inspector and Claude Desktop.']},
+ {id:'recruit',icon:'users',metric:'Deployed',title:'AI Recruitment & Document Assistant',short:'Parses resumes and job descriptions, ranks candidates with explainable LLM scoring, and answers questions over them with RAG.',tags:['FastAPI','pgvector','Gemini','Streamlit'],repo:'ai-recruitment-assistant',date:'July 2026',
+  kpis:[['RAG','Chat over candidates'],['2','Deploy targets']],
+  pts:['Full-stack platform on FastAPI, Supabase/pgvector, the Gemini API and Streamlit.','Parses resumes and job descriptions, generates embeddings and ranks candidates with explainable LLM scoring.','RAG-based chat assistant for natural-language queries, plus automated shortlist reports.','Deployed on Render (API) and Streamlit Cloud (UI).']},
+ {id:'rl',icon:'dice',metric:'0.692 vs 0.662 random',title:'RL Prompt-Template Selection for LLMs',short:'A Q-learning agent that learns which of five prompt templates suits each kind of query.',tags:['Q-learning','Qwen2.5','Transformers','NumPy'],repo:'Reinforcement-Learning-Based-Prompt-Template-Selection-for-Large-Language-Models',date:'October 2026',
+  kpis:[['0.692','Learned policy'],['0.662','Random baseline'],['0.917','On factual queries']],
+  pts:['Tabular Q-learning agent picks among five templates (step-by-step, concise, example-based, beginner-friendly, detailed) by query category.','Responses come from Qwen2.5-1.5B-Instruct; an LLM-as-judge scores relevance, clarity and completeness.','On 20 held-out queries the learned policy averaged 0.692, against 0.662 for random and 0.638 for always step-by-step.'],
+  note:'Single run without significance testing, so the gain is treated as preliminary.'},
+ {id:'site',icon:'calendar',metric:'409 on double-book',title:'SiteVisit — Property Visit Booking',short:'Home buyers book one-hour site visits; sales staff review bookings on a protected admin page.',tags:['Next.js 15','TypeScript','PostgreSQL','Vitest'],repo:'site-visit-booking',date:'November 2026',
+  kpis:[['10–5','IST daily slots'],['7 days','Booking window']],
+  pts:['Next.js 15 App Router app in TypeScript with PostgreSQL (Neon in production, PGlite locally and in tests).','A unique constraint on property + slot prevents double-booking; the API returns 409 Conflict when a slot is taken.','Password-protected admin view for sales staff; tested with Vitest.']},
+ {id:'parser',icon:'doc',metric:'NLP',title:'Resume Parser for HR',short:'An NLP-based resume parser that pulls structured candidate details out of resumes for HR managers.',tags:['NLP','JavaScript'],repo:'resume-parser-nlp',date:'2026',
+  kpis:[],pts:['Extracts structured fields from unstructured resume text to speed up HR screening.','Early groundwork for the later AI Recruitment Assistant.']}
+];
+const SK=[
+ ['AI / ML',[['LLM fine-tuning (LoRA)','Qwen2.5'],['RAG','Pinecone · pgvector'],['Model Context Protocol','Study Planner'],['NLP & Hugging Face','Transformers'],['Prompt engineering','RL selection'],['Gemini API','Recruitment']]],
+ ['Frameworks & libraries',[['PyTorch · TensorFlow','Deep learning'],['Scikit-learn','Baselines, classifiers'],['FastAPI · Django','APIs & web'],['Streamlit · React','Interfaces'],['NumPy · Pandas · Pydantic','Data'],['YOLOv8 · OpenCV','Vision']]],
+ ['Data',[['PostgreSQL · Supabase','pgvector'],['MySQL · SQLite','SQL'],['Pinecone','Vector DB'],['Power BI · Excel','Dashboards']]],
+ ['Tools & platforms',[['Docker','Model serving'],['MLflow','Experiment tracking'],['Git · GitHub','Version control'],['n8n','Ingestion pipelines'],['Render · Vercel','Deployment'],['Python · SQL · JavaScript','Languages']]]
+];
+const EXP=[
+ {now:1,when:'June 2026 — July 2026',role:'Data Science & AI Intern',org:'IPSR Solutions Ltd · Kottayam, Kerala (Remote)',pts:['Built a RAG chatbot for document Q&A: n8n ingestion, Hugging Face NLP models and Pinecone embeddings, inside a Django app with full CRUD and authentication.','Trained and evaluated supervised classifiers on 3 applied projects, reaching up to 93.3% accuracy with Scikit-learn after cleaning real datasets.','Delivered Power BI dashboards answering 10 retail-sales business questions, with MySQL for filtering, joins and aggregation.']},
+ {when:'May 2026 — June 2026',role:'Artificial Intelligence Intern',org:'CodeAlpha · Virtual',pts:['Built two Flask REST APIs: a 30-language translator with automatic language detection, and a TF-IDF FAQ chatbot that rejects questions below a 15% similarity threshold.','Implemented real-time object detection and tracking with YOLOv8 and OpenCV, including a from-scratch IoU multi-object tracker with persistent IDs and a live FPS overlay.']}
+];
+const CERTS=[['Data Science & AI Internship','IPSR Solutions'],['Data Science & AI Course','IPSR Solutions'],['AI Internship Completion','CodeAlpha'],['GenAI Job Simulation','BCGx · Forage'],['Data Science Job Simulation','BCGx · Forage']];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+const arrow='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+document.getElementById('bento').innerHTML=P.map(p=>`
+ <article class="card${p.big?' big':''}" tabindex="0" role="button" data-p="${p.id}" aria-label="Open case study: ${esc(p.title)}">
+  <div class="art"><span class="metric">${esc(p.metric)}</span>${svg(p.icon)}</div>
+  <div class="body"><h3>${esc(p.title)}<span class="arrow">${arrow}</span></h3><p>${esc(p.short)}</p>
+  ${p.big?`<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</div>
+ </article>`).join('');
+
+document.getElementById('skills').innerHTML=SK.map(([h,items])=>`<div><p class="label">${esc(h.toUpperCase())}</p>${items.map(([a,b])=>`<div class="skill"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`).join('');
+document.getElementById('log').innerHTML=EXP.map(e=>`<div class="entry${e.now?' now':''}"><div class="when">${e.when}</div><h4>${esc(e.role)}</h4><div class="org">${esc(e.org)}</div><ul>${e.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('certs').innerHTML=CERTS.map(([a,b])=>`<div class="cert">${esc(a)}<small>${esc(b)}</small></div>`).join('');
+
+/* routing */
+const views=['index','work','stack','contact'];
+const show=v=>{
+  if(!views.includes(v))v='index';
+  views.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===v));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.go===v));
+  window.scrollTo({top:0});
+};
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
+  const v=b.dataset.go;
+  if(location.hash==='#'+v)show(v);else location.hash=v;
+}));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+/* modal */
+const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
+let lastFocus=null;
+const open=id=>{
+  const p=P.find(x=>x.id===id);if(!p)return;
+  lastFocus=document.activeElement;
+  sheet.innerHTML=`<header><div><span class="pill">${esc(p.date)}</span><h3 id="m-title">${esc(p.title)}</h3></div>
+   <button class="icon-btn" id="close" aria-label="Close" style="border:1px solid var(--line2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+   <p class="lead">${esc(p.short)}</p>
+   ${p.kpis.length?`<div class="kpis">${p.kpis.map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`:''}
+   <h5>WHAT I BUILT</h5><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   ${p.note?`<p class="note">${esc(p.note)}</p>`:''}
+   <h5>STACK</h5><div class="tags" style="margin-top:4px">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+   <div class="ctas" style="margin-top:30px"><a class="btn solid" href="${GH+encodeURIComponent(p.repo)}" target="_blank" rel="noopener">View on GitHub ${arrow}</a></div>`;
+  modal.classList.add('open');document.body.style.overflow='hidden';
+  document.getElementById('close').addEventListener('click',close);
+  document.getElementById('close').focus();
+};
+const close=()=>{modal.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus();};
+modal.addEventListener('click',e=>{if(e.target===modal)close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();});
+document.getElementById('bento').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.p);});
+document.getElementById('bento').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(c.dataset.p);}});
+
+/* copy email */
+const toast=document.getElementById('toast');
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('uzmasaiyed2005@gmail.com');toast.textContent='Email copied';}
+  catch(err){toast.textContent='uzmasaiyed2005@gmail.com';}
+  toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);
+});
+
+/* theme */
+const root=document.documentElement;
+let stored=null;try{stored=localStorage.getItem('uz-theme');}catch(e){}
+if(stored)root.dataset.theme=stored;
+document.getElementById('theme').addEventListener('click',()=>{
+  const next=root.dataset.theme==='light'?'dark':'light';
+  root.dataset.theme=next;try{localStorage.setItem('uz-theme',next);}catch(e){}
+});
+
+/* starfield */
+const cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stars=[],W=0,H=0;
+const resize=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  stars=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.2,a:Math.random()*.6+.15,s:Math.random()*.15+.03,t:Math.random()*6}));};
+const frame=()=>{
+  const c=getComputedStyle(root).getPropertyValue('--dot').trim()||'255,255,255';
+  ctx.clearRect(0,0,W,H);
+  for(const s of stars){
+    if(!still){s.y-=s.s;s.t+=.02;if(s.y<-2){s.y=H+2;s.x=Math.random()*W;}}
+    ctx.globalAlpha=s.a*(.65+.35*Math.sin(s.t));
+    ctx.fillStyle=`rgb(${c})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();
+  }
+  if(!still)requestAnimationFrame(frame);
+};
+addEventListener('resize',()=>{resize();if(still)frame();});
+resize();frame();
+}
+</script>
+</body>
+</html>
