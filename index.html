@@ -16,8 +16,8 @@
 <!-- Loader -->
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader__mark">
-    <span class="loader__word loader__word--ghost">uzma<i></i></span>
-    <span class="loader__word loader__word--fill" id="loaderFill">uzma<i></i></span>
+    <span class="loader__word loader__word--ghost">Uzma Saiyed</span>
+    <span class="loader__word loader__word--fill" id="loaderFill">Uzma Saiyed</span>
     <span class="loader__pct" id="loaderPct">0%</span>
   </div>
   <div class="loader__foot">
@@ -33,11 +33,11 @@
 
 <header class="header" id="header">
   <nav class="nav" id="nav" aria-label="Main">
+    <a href="#about">About</a>
     <a href="#work">Work</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
     <a href="#education">Education</a>
-    <a href="#about">About</a>
   </nav>
   <div class="header__end">
     <a class="pill pill--light" href="#contact">Contact</a>
@@ -61,71 +61,13 @@
     </div>
   </section>
 
-  <!-- PIPELINE MATRIX -->
-  <section class="pipeline dark" id="pipeline">
-    <div class="wrap">
-      <div class="pipeline__top">
-        <p class="pipeline__lede reveal">Every project runs the whole path, from the data to a running service. Hover a cell to see what was used.</p>
-        <ul class="legend reveal" aria-label="Projects">
-          <li><i class="dot dot--blue"></i>Code Repair Agent</li>
-          <li><i class="dot dot--violet"></i>Study Planner MCP</li>
-          <li><i class="dot dot--green"></i>LoRA Fine-Tuning</li>
-        </ul>
-      </div>
-      <div class="matrix reveal" role="table" aria-label="What each project used at each phase">
-        <div class="matrix__row matrix__row--head" role="row">
-          <span role="columnheader" class="matrix__corner">Project / Phase</span>
-          <span role="columnheader">Data</span>
-          <span role="columnheader">Model</span>
-          <span role="columnheader">Evaluation</span>
-          <span role="columnheader">Serving</span>
-          <span role="columnheader">Deployment</span>
-        </div>
-        <div class="matrix__row" role="row" data-accent="blue">
-          <span role="rowheader" class="matrix__name">Code Repair Agent</span>
-          <span role="cell" class="cell" data-tip="30 seeded-bug repos"><b>30 repos</b></span>
-          <span role="cell" class="cell" data-tip="LangGraph agent, Gemini proposes the patch"><b>LangGraph + Gemini</b></span>
-          <span role="cell" class="cell" data-tip="83% fixed, verified on hidden tests"><b>Hidden tests</b></span>
-          <span role="cell" class="cell" data-tip="FastAPI and Streamlit"><b>FastAPI</b></span>
-          <span role="cell" class="cell" data-tip="AWS EC2 with SSM, IAM and S3"><b>AWS EC2</b></span>
-        </div>
-        <div class="matrix__row" role="row" data-accent="violet">
-          <span role="rowheader" class="matrix__name">Study Planner MCP</span>
-          <span role="cell" class="cell" data-tip="Study tasks stored in SQLite"><b>SQLite</b></span>
-          <span role="cell" class="cell" data-tip="Used by Claude through MCP"><b>Claude + MCP</b></span>
-          <span role="cell" class="cell" data-tip="9 pytest tests on the real server"><b>9 pytest tests</b></span>
-          <span role="cell" class="cell" data-tip="5 tools, 1 resource, 1 prompt"><b>MCP server</b></span>
-          <span role="cell" class="cell" data-tip="Checked with MCP Inspector and Claude Desktop"><b>Claude Desktop</b></span>
-        </div>
-        <div class="matrix__row" role="row" data-accent="green">
-          <span role="rowheader" class="matrix__name">LoRA Fine-Tuning</span>
-          <span role="cell" class="cell" data-tip="Support messages, 27 intents"><b>27 intents</b></span>
-          <span role="cell" class="cell" data-tip="Qwen2.5-1.5B fine-tuned with LoRA"><b>Qwen2.5 + LoRA</b></span>
-          <span role="cell" class="cell" data-tip="486 held-out messages, 6 runs in MLflow"><b>MLflow</b></span>
-          <span role="cell" class="cell" data-tip="FastAPI service with output validation"><b>FastAPI</b></span>
-          <span role="cell" class="cell" data-tip="Docker image, adapter on Hugging Face"><b>Docker + HF</b></span>
-        </div>
-      </div>
-
-      <div class="stats">
-        <article class="stat reveal">
-          <p class="stat__num"><span data-count="99">0</span>%</p>
-          <p class="stat__label">exact match after LoRA</p>
-          <p class="stat__note">486 held-out messages, up from 51%</p>
-        </article>
-        <article class="stat stat--wide reveal">
-          <p class="stat__num"><span data-count="83">0</span>%</p>
-          <p class="stat__label">of seeded bugs repaired</p>
-          <p class="stat__note">25 of 30 repos, about 4 s each</p>
-          <ul class="stat__tags" aria-hidden="true">
-            <li>LangGraph</li><li>Docker</li><li>Gemini</li><li>FastAPI</li><li>AWS</li><li>pytest</li><li>MLflow</li><li>Pinecone</li>
-          </ul>
-        </article>
-        <article class="stat reveal">
-          <p class="stat__num"><span data-count="93.3" data-decimals="1">0</span>%</p>
-          <p class="stat__label">best classifier accuracy</p>
-          <p class="stat__note">Scikit-learn, IPSR internship</p>
-        </article>
+  <!-- ABOUT -->
+  <section class="about dark" id="about">
+    <div class="wrap about__grid">
+      <h2 class="h-xl reveal">Hi, I'm <em>Uzma.</em></h2>
+      <div class="about__copy reveal">
+        <p>I'm studying for an M.Sc. in Artificial Intelligence at St. Xavier's College, Ahmedabad, after a B.Sc. in Information Technology at LJ University.</p>
+        <p>Most of my work is with language models: agents that repair code, an MCP server Claude can use, a fine-tuned classifier. I like to decide how something will be judged before I look at the result, and to keep the simpler design when the complicated one does not earn its cost.</p>
       </div>
     </div>
   </section>
@@ -134,7 +76,7 @@
   <section class="work light" id="work">
     <div class="wrap">
       <div class="split-head">
-        <h2 class="h-xl reveal">Three projects.<br><em>Each one measured.</em></h2>
+        <h2 class="h-xl reveal">Four projects.<br><em>Each one measured.</em></h2>
         <p class="split-head__copy reveal">Each project comes with a number and how it was checked: hidden tests, held-out messages, or tests that run the real server.</p>
       </div>
 
@@ -215,15 +157,15 @@
       <div class="skill-groups">
         <article class="skill-group reveal">
           <h3>Programming languages</h3>
-          <ul><li>Python</li><li>SQL</li><li>JavaScript</li></ul>
+          <ul><li>Python</li><li>SQL</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
         </article>
         <article class="skill-group reveal">
           <h3>Generative AI &amp; LLMs</h3>
-          <ul><li>LLM Fine-Tuning (LoRA)</li><li>RAG</li><li>MCP</li><li>Prompt Engineering</li><li>Hugging Face</li><li>Gemini API</li></ul>
+          <ul><li>LLM Fine-Tuning (LoRA)</li><li>RAG</li><li>MCP</li><li>Prompt Engineering</li><li>Hugging Face</li><li>Gemini API</li><li>Generative AI</li><li>LLMs</li><li>Agentic AI</li><li>PEFT</li><li>LangChain</li><li>LangGraph</li><li>CrewAI</li><li>RAGAS</li></ul>
         </article>
         <article class="skill-group reveal">
           <h3>Machine learning &amp; deep learning</h3>
-          <ul><li>Machine Learning</li><li>NLP</li><li>Scikit-learn</li><li>PyTorch</li><li>TensorFlow</li></ul>
+          <ul><li>Machine Learning</li><li>NLP</li><li>Scikit-learn</li><li>PyTorch</li><li>TensorFlow</li><li>Deep Learning</li></ul>
         </article>
         <article class="skill-group reveal">
           <h3>Computer vision</h3>
@@ -235,7 +177,7 @@
         </article>
         <article class="skill-group reveal">
           <h3>Backend &amp; APIs</h3>
-          <ul><li>FastAPI</li><li>Django</li><li>Flask</li><li>Pydantic</li></ul>
+          <ul><li>FastAPI</li><li>Django</li><li>Flask</li><li>Pydantic</li><li>REST APIs</li></ul>
         </article>
         <article class="skill-group reveal">
           <h3>Frontend &amp; apps</h3>
@@ -251,11 +193,11 @@
         </article>
         <article class="skill-group reveal">
           <h3>MLOps &amp; deployment</h3>
-          <ul><li>Docker</li><li>MLflow</li><li>Render</li><li>Vercel</li><li>AWS</li></ul>
+          <ul><li>Docker</li><li>MLflow</li><li>Render</li><li>Vercel</li><li>AWS</li><li>AWS EC2</li><li>AWS IAM</li><li>AWS S3</li><li>pytest</li></ul>
         </article>
         <article class="skill-group reveal">
           <h3>Version control &amp; automation</h3>
-          <ul><li>Git</li><li>GitHub</li><li>n8n</li></ul>
+          <ul><li>Git</li><li>GitHub</li><li>n8n</li><li>GitHub Actions</li></ul>
         </article>
       </div>
     </div>
@@ -302,16 +244,6 @@
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="about dark" id="about">
-    <div class="wrap about__grid">
-      <h2 class="h-xl reveal">Hi, I'm <em>Uzma.</em></h2>
-      <div class="about__copy reveal">
-        <p>I'm studying for an M.Sc. in Artificial Intelligence at St. Xavier's College, Ahmedabad, after a B.Sc. in Information Technology at LJ University.</p>
-        <p>Most of my work is with language models: agents that repair code, an MCP server Claude can use, a fine-tuned classifier. I like to decide how something will be judged before I look at the result, and to keep the simpler design when the complicated one does not earn its cost.</p>
-      </div>
-    </div>
-  </section>
 </main>
 
 <!-- FOOTER / CONTACT -->

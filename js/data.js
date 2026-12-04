@@ -52,6 +52,52 @@ window.SITE = {
       }
     },
     {
+      id: 'rag-knowledge-assistant',
+      name: 'Enterprise RAG Knowledge Assistant',
+      short: 'RAG Assistant',
+      accent: 'violet',
+      date: 'December 2026',
+      kind: 'RAG system',
+      status: 'Runs with Docker Compose',
+      github: 'https://github.com/UzmaSaiyed/rag-knowledge-assistant',
+      summary:
+        'A RAG assistant that answers questions over 21 research papers and cites the page behind every answer. Hybrid search with re-ranking raised evidence recall@5 from 63% to 94% on held-out questions.',
+      headline: ['Every answer cites its page.', "Or it says I don't know."],
+      stats: [
+        { value: 94, suffix: '%', label: 'evidence recall@5', note: '16 held-out questions, up from 63%' },
+        { value: 15, suffix: ' / 16', label: 'answerable questions correct', note: 'checked by hand, RAGAS faithfulness 1.0' },
+        { value: 4, suffix: ' / 4', label: 'unanswerable questions refused', note: 'it says "I don\'t know" instead of guessing' }
+      ],
+      problem:
+        'An assistant that answers from documents is only useful if every answer can be traced to its source, and if it admits when the documents do not have the answer. Plain vector search found the right evidence in the top 5 results only 63% of the time.',
+      steps: [
+        { t: 'Chunk by page', d: '21 papers (353 pages) split into 1,671 chunks of about 1,000 characters that never cross a page, so every answer can cite a page number.' },
+        { t: 'Hybrid search, then re-rank', d: 'pgvector and BM25 results are merged with Reciprocal Rank Fusion; a cross-encoder re-ranks the top 30 and sends the best 8 to Gemini.' },
+        { t: 'Cite or refuse', d: 'The code checks every citation Gemini gives. An answer with no valid source is replaced with "I don\'t know".' },
+        { t: 'Test once on held-out questions', d: '50 hand-written questions: every choice was made on a 30-question dev split, and the 20-question test split was run once at the end, scored with RAGAS and logged in MLflow.' }
+      ],
+      decision: {
+        title: 'Kept the faster re-ranker',
+        body:
+          'The small MiniLM cross-encoder matched the larger BGE re-ranker on retrieval and ran about four times faster, so it stayed. A chunk-size sweep of 500, 1,000 and 1,500 characters on the dev questions picked 1,000. GitHub Actions runs 17 pytest tests on every push.'
+      },
+      stack: ['Python', 'FastAPI', 'LangChain', 'PostgreSQL', 'pgvector', 'BGE embeddings', 'BM25', 'Cross-encoder re-ranker', 'Gemini API', 'RAGAS', 'MLflow', 'Streamlit', 'Docker Compose', 'pytest', 'GitHub Actions'],
+      screen: {
+        title: 'rag-assistant · /ask',
+        lines: [
+          ['dim', 'POST /ask'],
+          ['txt', '{ "q": "why combine BM25 with vectors?" }'],
+          ['dim', '› pgvector + bm25 → rrf → rerank top 30'],
+          ['ok', '✓ answer with sources [3] [6]'],
+          ['dim', 'POST /ask'],
+          ['txt', '{ "q": "who won the 2030 world cup?" }'],
+          ['warn', '  "I don\'t know"  · no source found'],
+          ['dim', '— held-out evidence recall@5 —'],
+          ['ok', 'vector 63%  →  hybrid + rerank 94%']
+        ]
+      }
+    },
+    {
       id: 'study-planner-mcp',
       name: 'Study Planner MCP Server',
       short: 'Study Planner MCP',
