@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study | Uzma Saiyed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,800;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if(sessionStorage.getItem("px-enter"))document.documentElement.classList.add("px-enter")</script>
+</head>
+<body class="is-loading">
+
+<canvas class="px-transition" id="pxTransition" aria-hidden="true"></canvas>
+<div class="gridlines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="header" id="header">
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html#work" data-px-nav>Work</a>
+    <a href="index.html#experience" data-px-nav>Experience</a>
+    <a href="index.html#skills" data-px-nav>Skills</a>
+    <a href="index.html#about" data-px-nav>About</a>
+  </nav>
+  <div class="header__end">
+    <a class="pill pill--light" href="#contact">Contact</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="case-hero dark">
+    <div class="wrap">
+      <p class="eyebrow reveal"><a class="back" href="index.html#work" data-px-nav>← All work</a><span id="cNum"></span><span id="cDate"></span></p>
+      <h1 class="reveal" id="cTitle"></h1>
+      <p class="case-hero__lede reveal" id="cLede"></p>
+      <div class="case-hero__btns reveal">
+        <a class="cta cta--sm" id="cGithub" target="_blank" rel="noopener"><span class="cta__label">Code on GitHub</span><span class="cta__arrow" aria-hidden="true"></span></a>
+        <p class="chips" id="cMeta" style="padding:0"></p>
+      </div>
+      <div class="case-visual reveal" id="cVisual">
+        <div class="screen" id="cScreen"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap case-stats" id="cStats"></div>
+  </section>
+
+  <section class="case-body light">
+    <div class="wrap">
+      <div class="case-row">
+        <h2 class="reveal">The problem</h2>
+        <div class="reveal"><p id="cProblem"></p></div>
+      </div>
+      <div class="case-row">
+        <h2 class="reveal">How it works</h2>
+        <ol class="steps" id="cSteps"></ol>
+      </div>
+      <div class="case-row">
+        <h2 class="reveal">What I decided</h2>
+        <div class="decision dark reveal">
+          <h3 id="cDecisionT"></h3>
+          <p id="cDecisionB"></p>
+        </div>
+      </div>
+      <div class="case-row">
+        <h2 class="reveal">Built with</h2>
+        <p class="chips reveal" id="cStack" style="padding:0"></p>
+      </div>
+    </div>
+  </section>
+
+  <a class="next dark" id="cNext" href="#">
+    <div class="wrap">
+      <span class="eyebrow">Next project</span>
+      <p class="next__name"><span id="cNextName"></span><i aria-hidden="true"></i></p>
+    </div>
+  </a>
+</main>
+
+<footer class="footer dark" id="contact" data-no-fx>
+  <div class="footer__glow" aria-hidden="true"></div>
+  <div class="wrap footer__grid">
+    <div class="footer__lead">
+      <p class="eyebrow">If you've scrolled this far</p>
+      <h2 class="h-xl">We should<br>probably <em>talk.</em></h2>
+    </div>
+    <ul class="contact-list">
+      <li><a class="contact-item" href="mailto:uzmasaiyed2005@gmail.com"><small>Email</small><span>uzmasaiyed2005@gmail.com</span></a></li>
+      <li><a class="contact-item" href="https://www.linkedin.com/in/uzma-saiyed-903434262" target="_blank" rel="noopener"><small>LinkedIn</small><span>in/uzma-saiyed-903434262</span></a></li>
+      <li><a class="contact-item" href="https://github.com/UzmaSaiyed" target="_blank" rel="noopener"><small>GitHub</small><span>github.com/UzmaSaiyed</span></a></li>
+      <li><div class="contact-item"><small>Location</small><span>Ahmedabad, India</span></div></li>
+    </ul>
+  </div>
+  <div class="wrap footer__base">
+    <span>© 2026 Uzma Saiyed</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/pixels.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/project.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
